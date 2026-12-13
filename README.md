@@ -6,7 +6,7 @@
 
 **Le tableau de bord de tes projets avec Claude Code et des IA locales, sur Windows.**
 
-[Essayer l'aperçu](https://scalariapp-byte.github.io/demo/) · [Installer](#installation) · [Fonctions](#fonctions)
+[Essayer l'aperçu](https://scalariapp-byte.github.io/demo/) · [Télécharger](https://github.com/scalariapp-byte/assistant-ia/releases/latest) · [Installer](#installation) · [Fonctions](#fonctions)
 
 </div>
 
@@ -31,6 +31,10 @@ Assistant IA réunit au même endroit tes projets, leur journal (réalisations e
 ## Installation
 
 Windows 10 ou 11, avec **winget** (déjà présent sur Windows 11).
+
+**Le plus simple** : télécharge **[Assistant-IA.zip](https://github.com/scalariapp-byte/assistant-ia/releases/latest/download/Assistant-IA.zip)**, décompresse-le où tu veux, puis double-clique sur **Installer Assistant IA.cmd**.
+
+Ou avec Git :
 
 ```powershell
 git clone https://github.com/scalariapp-byte/assistant-ia.git
@@ -57,6 +61,10 @@ Ensuite, ouvre un terminal et tape `claude` une fois pour connecter ton compte C
 Le journal, les projets et les conversations sont rangés dans `journal/`, sur ton PC uniquement. Ce dossier n'est jamais envoyé sur GitHub (voir `.gitignore`).
 
 Option : pour partager le journal entre deux PC via un serveur SSH (un Raspberry Pi par exemple), règle la variable d'environnement `ASSISTANT_PI` (`utilisateur@adresse`).
+
+## Licence
+
+MIT : tu peux utiliser, modifier et partager le code librement (voir [LICENSE](LICENSE)).
 
 ## Auteur
 
