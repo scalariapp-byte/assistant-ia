@@ -1,0 +1,139 @@
+/* ---------- Boutons rouge / jaune / vert (toutes les fenêtres) ---------- */
+.feux { flex: none; }
+.feux button { position: relative; display: flex; align-items: center; justify-content: center; font: bold 10px/1 "DejaVu Sans", sans-serif;
+  color: rgba(0, 0, 0, .55); }
+.feux button::after { opacity: 0; }
+.feux:hover button::after, .feux button:focus-visible::after { opacity: 1; }
+.feux .rouge::after { content: "×"; font-size: 12px; margin-top: -1px; }
+.feux .jaune::after { content: "−"; font-size: 12px; margin-top: -1px; }
+.feux .vert::after { content: "+"; font-size: 11px; }
+.fenetre:not(.actif-fen) .feux:not(:hover) button { background: #5a5a62; }
+.titre-fen { touch-action: none; cursor: default; }
+
+/* Claude : boutons en haut à gauche, sur la même ligne que le bouton Chat | Code */
+.cl-entete, .cl-haut { touch-action: none; }
+.cl-entete { gap: 14px; }
+.cl-haut .feux { display: flex; gap: 8px; margin: 3px 14px 0 0; }
+/* plein écran : le mot « Code » passerait sous le bouton Chat | Code (colonne étroite) */
+#fen-claude.plein .cl-haut .cl-logo span { display: none; }
+/* zone de toucher plus grande que le rond (doigt) */
+.feux button::before { content: ""; position: absolute; inset: -7px -4px; }
+#fen-claude:not(.plein) .cl-bascule { display: none; }
+
+/* ---------- Menus de la barre du haut et menu contextuel ---------- */
+#mb-menus { display: flex; gap: 2px; }
+.mb-menu.actif { background: rgba(255, 255, 255, .18); }
+#menu-app { top: 30px; min-width: 250px; }
+#menu-app .item, #menu-ctx .item { justify-content: flex-start; gap: 6px; padding: 6px 12px 6px 6px; }
+#menu-app .coche { width: 16px; text-align: center; font-size: 13px; }
+#menu-app .t, #menu-ctx .t { flex: 1; }
+#menu-ctx .item { padding-left: 12px; }
+.menu kbd { font: 12px "DejaVu Sans", sans-serif; color: var(--gris); margin-left: 18px; }
+.menu .item:focus kbd, .menu .item:hover kbd { color: #e6f0ff; }
+.menu .item[disabled] { color: rgba(255, 255, 255, .35); background: none; cursor: default; }
+.menu .item[disabled] kbd { color: rgba(255, 255, 255, .25); }
+#menu-ctx { position: fixed; min-width: 240px; }
+
+/* ---------- Explorateur ---------- */
+#fen-fichiers { width: 1000px; height: 600px; background: rgba(30, 30, 36, .94); }
+.ex-barre { height: 52px; gap: 14px; padding: 0 14px; }
+.ex-nav { display: flex; gap: 2px; margin-left: 6px; }
+.ex-nav button, .ex-outils button, .ex-vues button { height: 30px; min-width: 32px; border-radius: 7px; color: #d6d6dc; display: flex;
+  align-items: center; justify-content: center; font-size: 22px; padding: 0 6px; }
+.ex-nav button:hover:not(:disabled), .ex-outils button:hover:not(:disabled), .ex-vues button:hover { background: rgba(255, 255, 255, .1); }
+.ex-nav button:disabled, .ex-outils button:disabled { opacity: .3; cursor: default; }
+.ex-titre { font-size: 15px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px; }
+.ex-outils { display: flex; gap: 2px; }
+.ex-outils img { width: 20px; height: 20px; border-radius: 5px; }
+#ex-b-vider { font-size: 13px; padding: 0 12px; background: rgba(255, 255, 255, .1); }
+.ex-vues { display: flex; background: rgba(255, 255, 255, .07); border-radius: 8px; padding: 2px; }
+.ex-vues button { height: 26px; min-width: 30px; }
+.ex-vues button.actif { background: rgba(255, 255, 255, .18); }
+.ex-picto { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+#ex-recherche { width: 170px; height: 28px; border-radius: 7px; border: 0; background: rgba(255, 255, 255, .09); color: var(--texte);
+  padding: 0 10px 0 30px; font: 13.5px "DejaVu Sans", sans-serif; outline: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23a1a1aa' stroke-width='1.8'%3E%3Ccircle cx='8.5' cy='8.5' r='5'/%3E%3Cpath d='M12.5 12.5l4 4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: 9px center; background-size: 15px; }
+#ex-recherche:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 60%, transparent); }
+.ex-corps { flex: 1; display: flex; min-height: 0; }
+.ex-cote { width: 200px; flex: none; padding: 10px 10px; overflow: auto; background: rgba(255, 255, 255, .035); border-right: 1px solid rgba(0, 0, 0, .35); }
+.ex-groupe { color: var(--gris); font-size: 11.5px; font-weight: bold; padding: 12px 8px 5px; }
+.ex-groupe:first-child { padding-top: 2px; }
+.ex-lieu { width: 100%; display: flex; align-items: center; gap: 9px; padding: 6px 8px; border-radius: 7px; font-size: 13.5px; text-align: left; }
+.ex-lieu .ex-picto { color: var(--accent); }
+.ex-lieu:hover { background: rgba(255, 255, 255, .07); }
+.ex-lieu.actif { background: rgba(255, 255, 255, .14); }
+.ex-lieu span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ex-droite { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+#ex-zone { flex: 1; overflow: auto; outline: none; padding: 14px; align-content: start; }
+#ex-zone::-webkit-scrollbar, .ex-cote::-webkit-scrollbar { width: 9px; } #ex-zone::-webkit-scrollbar-thumb { background: rgba(255,255,255,.18); border-radius: 5px; }
+.ex-vide { color: var(--gris); padding: 60px 20px; text-align: center; font-size: 15px; grid-column: 1 / -1; }
+.ex-statut { height: 28px; flex: none; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--gris);
+  border-top: 1px solid rgba(0, 0, 0, .35); background: rgba(255, 255, 255, .025); }
+.ex-statut.erreur { color: #ff8a80; }
+
+/* Icônes */
+#ex-zone.vue-icones { display: grid; grid-template-columns: repeat(auto-fill, 104px); gap: 6px 10px; justify-content: start; }
+.vue-icones .ex-el { width: 104px; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 6px 4px; border-radius: 8px; }
+.vue-icones .ic { width: 70px; height: 62px; display: flex; align-items: center; justify-content: center; border-radius: 7px; }
+.vue-icones .ex-svg { width: 62px; height: 56px; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .3)); }
+.vue-icones .ex-vignette { max-width: 64px; max-height: 58px; border-radius: 3px; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .4); background: #fff; }
+.vue-icones .nom { font-size: 12.5px; text-align: center; line-height: 1.3; padding: 1px 5px; border-radius: 4px; max-width: 100%;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
+.vue-icones .ex-el.sel .ic { background: rgba(255, 255, 255, .12); }
+.vue-icones .ex-el.sel .nom { background: var(--accent); color: #fff; }
+
+/* Liste */
+#ex-zone.vue-liste { padding: 0 0 10px; }
+.ex-entete, .vue-liste .ex-el { display: grid; grid-template-columns: minmax(0, 1fr) 200px 90px 120px; align-items: center; gap: 10px; padding: 0 16px; }
+.ex-entete { position: sticky; top: 0; height: 30px; font-size: 12px; color: var(--gris); background: rgba(40, 40, 46, .98);
+  border-bottom: 1px solid rgba(0, 0, 0, .35); z-index: 1; }
+.vue-liste .ex-el { height: 30px; font-size: 13px; margin: 0 8px; padding: 0 8px; border-radius: 6px; }
+.vue-liste .ex-el:nth-child(odd) { background: rgba(255, 255, 255, .03); }
+.vue-liste .ex-el.sel { background: var(--accent); }
+.vue-liste .n { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.vue-liste .ic { width: 20px; height: 18px; flex: none; display: flex; }
+.vue-liste .ic svg { width: 100%; height: 100%; }
+.vue-liste .nom { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vue-liste .d, .vue-liste .s, .vue-liste .ty { color: var(--gris); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vue-liste .s { text-align: right; }
+.vue-liste .ex-el.sel .d, .vue-liste .ex-el.sel .s, .vue-liste .ex-el.sel .ty { color: #e6f0ff; }
+.ex-renommer { width: 100%; font: inherit; color: #fff; background: #1e1e24; border: 2px solid var(--accent); border-radius: 4px; padding: 1px 4px;
+  outline: none; text-align: inherit; }
+
+/* Mode « choisir pour Claude » */
+.ex-choix { display: none; height: 52px; flex: none; align-items: center; gap: 10px; padding: 0 16px; border-top: 1px solid rgba(0, 0, 0, .35);
+  background: rgba(255, 255, 255, .05); font-size: 13.5px; }
+#fen-fichiers.choix .ex-choix { display: flex; }
+.ex-choix button, .vi-haut button { padding: 7px 16px; border-radius: 7px; background: rgba(255, 255, 255, .12); font-size: 13.5px; }
+.ex-choix button:hover, .vi-haut button:hover { background: rgba(255, 255, 255, .2); }
+button.bleu { background: var(--accent) !important; color: #fff; }
+
+/* ---------- Visionneuse / éditeur ---------- */
+#visionneuse { position: fixed; inset: 30px 0 0 0; background: rgba(12, 12, 16, .97); z-index: 890; display: none; flex-direction: column; }
+#visionneuse.ouvert { display: flex; }
+.vi-haut { height: 50px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: #1c1c22; font-size: 14px;
+  border-bottom: 1px solid #000; }
+#vi-nom { font-weight: bold; } #vi-modif { color: var(--gris); font-style: normal; font-size: 13px; }
+#vi-prec, #vi-suiv { font-size: 20px; padding: 3px 12px; }
+#vi-contenu { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+#vi-contenu img, #vi-contenu video { max-width: 100%; max-height: 100%; }
+#vi-contenu iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+#vi-contenu audio { width: 70%; }
+#vi-texte { width: 100%; height: 100%; resize: none; border: 0; outline: none; background: #16161b; color: #e8e8ee; padding: 18px 24px;
+  font: 14px/1.5 "DejaVu Sans Mono", monospace; tab-size: 4; }
+.vi-aide { height: 28px; flex: none; text-align: center; color: #888; font-size: 12.5px; line-height: 28px; }
+
+/* Bouton vert : la fenêtre remplit l'écran sous la barre du haut (l'emporte sur les tailles propres à chaque fenêtre) */
+.fenetre.plein { left: 0 !important; top: 30px !important; transform: none !important; width: 100vw !important;
+  height: calc(100vh - 30px) !important; max-width: none !important; max-height: none !important; border-radius: 0; }
+
+/* Onglets */
+.ex-onglets { display: flex; gap: 4px; padding: 6px 8px 0; align-items: flex-end; min-height: 34px; box-sizing: border-box; }
+.ex-onglet { display: flex; align-items: center; gap: 6px; max-width: 200px; padding: 5px 6px 5px 12px; border-radius: 8px 8px 0 0;
+  font-size: 13px; cursor: default; opacity: .65; background: rgba(127,127,127,.12); }
+.ex-onglet span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ex-onglet.actif { opacity: 1; background: rgba(127,127,127,.26); font-weight: bold; }
+.ex-onglet button, .ex-plus { border: 0; background: none; color: inherit; font-size: 16px; line-height: 1; width: 24px; height: 24px; border-radius: 6px; }
+.ex-onglet button:hover, .ex-plus:hover { background: rgba(127,127,127,.3); }
+.ex-onglets:has(.ex-onglet:only-of-type) .ex-onglet button { visibility: hidden; }

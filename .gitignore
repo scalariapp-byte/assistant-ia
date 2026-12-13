@@ -1,0 +1,13 @@
+# données personnelles : jamais sur GitHub
+journal/
+envois/
+*.log
+__pycache__/
+*.avant*
+claude-conversations.json
+quota.json
+suivi.json
+essai.json
+cerveau.json
+equipe.json
+equipes.json
