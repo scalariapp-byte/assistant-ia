@@ -1,21 +1,87 @@
-MIT License
+Licence d'usage personnel MyBlackWhite — version 1.0
 
-Copyright (c) 2026 MyBlackWhite
+Copyright (c) 2026 MyBlackWhite (github.com/scalariapp-byte). Tous droits réservés,
+sauf les permissions accordées ci-dessous.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Ce dépôt (code source, applications compilées, textes, images, sons, skills et
+autres fichiers, ci-après « l'Œuvre ») est visible publiquement pour que chacun
+puisse l'utiliser et l'étudier. Être visible ne veut pas dire être libre de droits.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. CE QUE VOUS POUVEZ FAIRE, gratuitement
+   a. Télécharger, installer et utiliser l'Œuvre pour votre usage personnel,
+      familial ou interne (y compris au travail, tant que vous ne la redistribuez pas).
+   b. Lire et étudier le code pour apprendre.
+   c. Modifier l'Œuvre pour votre propre usage, sans publier ni partager la
+      version modifiée.
+   d. Pour les skills Claude Code : les utiliser dans vos propres projets.
+      Ce que vous créez avec eux (votre code, vos textes, vos applis) vous
+      appartient ; seuls les fichiers des skills eux-mêmes restent sous cette licence.
+   e. Créer un fork sur GitHub dans la limite prévue par les conditions
+      d'utilisation de GitHub, sans le diffuser ailleurs.
+   f. Partager un lien vers le dépôt, le site ou les pages de téléchargement
+      officielles.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. CE QUI EST INTERDIT sans autorisation écrite de MyBlackWhite
+   a. Redistribuer, republier ou héberger l'Œuvre, en tout ou en partie,
+      telle quelle ou modifiée (autre dépôt, site, magasin d'applications,
+      archive, groupe, etc.).
+   b. Publier une application, un logiciel, un site ou un skill dérivé de
+      l'Œuvre, ou qui en reprend le code, le design, les textes ou les visuels.
+   c. Vendre, louer, sous-licencier l'Œuvre ou l'utiliser dans un produit ou
+      un service commercial.
+   d. Retirer ou modifier les mentions de droits d'auteur et cette licence.
+   e. Utiliser les noms, logos et marques « MyBlackWhite » ou ceux des
+      applications pour présenter un autre produit, ou laisser croire à un
+      lien avec MyBlackWhite.
+   f. Utiliser l'Œuvre pour entraîner un modèle d'intelligence artificielle
+      ou constituer un jeu de données.
+
+3. ÉLÉMENTS DE TIERS
+   Les bibliothèques, polices et autres éléments créés par d'autres personnes
+   gardent leur propre licence (voir les fichiers de licence, NOTICE ou
+   COPYRIGHT présents dans le dépôt). Cette licence ne s'applique qu'à ce que
+   MyBlackWhite a créé. Si un fichier du dépôt prévoit des conditions plus
+   strictes (par exemple pour la musique), ces conditions s'appliquent.
+
+4. VERSIONS PRÉCÉDENTES
+   Les versions déjà publiées sous une autre licence restent soumises à
+   celle-ci. Cette licence s'applique à partir de la version qui la contient.
+
+5. AUCUNE GARANTIE
+   L'Œuvre est fournie « telle quelle », sans garantie d'aucune sorte. Vous
+   l'utilisez à vos risques ; MyBlackWhite ne peut être tenu responsable des
+   dommages liés à son utilisation, dans la limite permise par la loi.
+
+6. FIN DE LA LICENCE
+   Toute violation de ces conditions met fin automatiquement aux permissions
+   accordées.
+
+7. DEMANDER UNE AUTORISATION
+   Pour toute autre utilisation (republication, usage commercial,
+   collaboration), ouvrez une « Issue » sur le dépôt GitHub concerné ou
+   contactez MyBlackWhite sur son serveur Discord.
+
+Cette licence est régie par le droit français.
+
+--------------------------------------------------------------------------------
+
+MyBlackWhite Personal Use License — version 1.0 (English summary)
+
+Copyright (c) 2026 MyBlackWhite. All rights reserved, except as granted below.
+The French text above is the authoritative version.
+
+You MAY, free of charge: download, install and use this work for personal or
+internal use; read and study the code; modify it for your own use without
+publishing it; use the Claude Code skills in your own projects (what you build
+with them is yours); fork it on GitHub as allowed by GitHub's Terms of Service;
+share links to the official repository and download pages.
+
+You may NOT, without written permission: redistribute or republish the work or
+any modified version; publish a derived app, software, site or skill; sell,
+rent, sublicense or use it commercially; remove copyright notices; use the
+MyBlackWhite names and logos; use the work to train AI models.
+
+Third-party components keep their own licenses. Previously released versions
+under another license remain under that license. The work is provided "as is",
+without warranty of any kind. Any breach terminates these permissions.
+To ask for permission, open an Issue on the GitHub repository.
