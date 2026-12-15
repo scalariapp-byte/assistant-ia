@@ -19,6 +19,7 @@ os.chdir(ICI)
 sys.path.insert(0, ICI)
 os.environ.setdefault("ACCUEIL_PORT", "8090")
 ANDROID = "com.termux" in os.environ.get("PREFIX", "") or os.path.isdir("/data/data/com.termux")   # Termux sur un téléphone
+TELEPHONE = ANDROID or os.environ.get("ASSISTANT_TELEPHONE") == "1"     # page adaptée au téléphone (telephone.css / .js)
 if os.name == "nt":
     os.environ.setdefault("ACCUEIL_CLAUDE", os.path.expanduser(r"~\.local\bin\claude.exe"))
 else:                          # Linux / Termux : le « claude » trouvé dans le PATH
@@ -75,10 +76,25 @@ serveur.SCRIPTS["/progres.js"] = "text/javascript"
 GARDER = ("/api/journal", "/api/direct", "/api/projets", "/api/tokens", "/api/comptes", "/api/claude/", "/api/version", "/api/skills", "/api/connecteurs", "/api/github", "/api/applis-tel", "/api/equipe")
 
 
+def page_telephone():
+    """La page, avec la taille d'écran du téléphone et ses retouches (telephone.css, telephone.js)."""
+    with open(serveur.INDEX, encoding="utf-8") as f:
+        html = f.read()
+    html = html.replace("<head>", '<head>\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
+                        '<link rel="stylesheet" href="/telephone.css">', 1)
+    return html.replace("</body>", '<script src="/telephone.js"></script>\n</body>', 1).encode("utf-8")
+
+
 def filtre(methode):
     def f(self):
         DERNIERE[0] = time.time()              # la page est encore ouverte
         chemin = self.path.split("?")[0]
+        if TELEPHONE and methode == "do_GET":
+            if chemin in ("/", "/index.html"):
+                return self.repondre(200, page_telephone(), "text/html")
+            if chemin in ("/telephone.css", "/telephone.js"):
+                with open(os.path.join(ICI, chemin[1:]), "rb") as g:
+                    return self.repondre(200, g.read(), "text/css" if chemin.endswith("css") else "text/javascript")
         if chemin == "/api/nouveau-projet" and methode == "do_POST":   # petite IA qui pose les questions d'un nouveau projet
             try:
                 corps = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0) or 0)) or b"{}")
