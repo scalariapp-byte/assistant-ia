@@ -1,5 +1,5 @@
-pywin32
-uiautomation
+pywin32; sys_platform == "win32"
+uiautomation; sys_platform == "win32"
 numpy
 websocket-client
 certifi
