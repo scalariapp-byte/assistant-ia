@@ -1,0 +1,53 @@
+/* Assistant IA sur téléphone (Termux) : ajouté par lancer.py seulement sur Android. Le PC ne charge jamais ce fichier. */
+
+/* --- Retiré sur téléphone : l'Équipe d'IA (IA locales) et son interrupteur --- */
+[data-pj="equipe"], [data-ac="equipe"], .ac-etats, #jo-ia { display: none !important; }
+
+/* --- La fenêtre prend tout l'écran --- */
+#fen-journal.fenetre { inset: 0 !important; left: 0 !important; top: 0 !important; transform: none !important;
+  width: 100vw !important; height: 100dvh !important; max-width: none !important; max-height: none !important; border-radius: 0 !important; border: 0 !important; }
+#fen-journal .titre-fen { height: auto; min-height: 44px; padding: calc(6px + env(safe-area-inset-top)) 10px 6px; flex-wrap: wrap; gap: 6px; }
+#fen-journal .titre-fen .feux { display: none; }
+#fen-journal .titre-fen .t { position: static; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; width: 100%; font-size: 15px; pointer-events: auto; }
+
+/* --- Barre de recherche avec le bouton du menu --- */
+.jo-barre { gap: 8px; padding: 8px 10px 6px; align-items: center; }
+.jo-barre .jo-nav:has(#jo-arriere) { display: none; }            /* précédent / suivant : le bouton retour d'Android suffit */
+#tel-menu { flex: none; width: 42px; height: 42px; border-radius: 12px; border: 1px solid rgba(127,127,127,.25);
+  background: rgba(127,127,127,.12); color: inherit; display: grid; place-items: center; }
+#tel-menu svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+#jo-recherche { font-size: 16px; }                          /* 16 px : Chrome ne zoome pas tout seul en tapant */
+
+/* --- Colonne des projets : tiroir qui glisse depuis la gauche --- */
+.jo-corps { position: relative; }
+#jo-cote { position: fixed !important; z-index: 50; top: 0; bottom: 0; left: 0; width: min(82vw, 320px) !important; max-width: none !important;
+  padding: calc(14px + env(safe-area-inset-top)) 10px 14px !important; background: #121216; border-right: 1px solid rgba(255,255,255,.1);
+  transform: translateX(-105%); transition: transform .22s ease; overflow-y: auto; box-shadow: 12px 0 40px rgba(0,0,0,.5); }
+body.tel-menu-ouvert #jo-cote { transform: none; }
+#tel-voile { position: fixed; inset: 0; z-index: 49; background: rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .22s; }
+body.tel-menu-ouvert #tel-voile { opacity: 1; pointer-events: auto; }
+#jo-cote button { min-height: 44px; font-size: 15px; }
+#jo-liste { padding: 4px 12px calc(16px + env(safe-area-inset-bottom)) !important; width: 100%; }
+
+/* --- Accueil sur une colonne --- */
+.ac { gap: 16px !important; }
+.ac-hero { padding: 20px 18px 18px !important; border-radius: 20px !important; }
+.ac-hero h1 { font-size: 25px !important; line-height: 1.2; margin: 6px 0 6px !important; }
+.ac-hero p { font-size: 14.5px !important; }
+.ac-actions { gap: 8px !important; margin-top: 14px !important; }
+.ac-actions button { flex: 1 1 calc(50% - 8px); justify-content: center; min-height: 44px; }
+.ac-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+.ac-stat { padding: 12px 14px !important; }
+.ac-projets { grid-template-columns: 1fr !important; }
+.ac-bas { grid-template-columns: 1fr !important; }
+.ac-raccourcis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.ac-rac small { display: none; }
+
+/* --- Ailleurs : grilles et côte-à-côte passent en une colonne --- */
+#jo-liste [class*="grille"], #jo-liste [class$="-grid"] { grid-template-columns: 1fr !important; }
+#jo-liste table { display: block; overflow-x: auto; }
+#jo-liste img, #jo-liste video, #jo-liste pre { max-width: 100%; }
+#jo-liste pre { white-space: pre-wrap; word-break: break-word; }
+.dx-fil { grid-template-columns: 1fr !important; }
+.dx-cote { position: static !important; border-left: 0 !important; padding-left: 0 !important; }
+input, select, textarea { font-size: 16px; }
