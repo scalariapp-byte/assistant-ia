@@ -18,7 +18,12 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 os.chdir(ICI)
 sys.path.insert(0, ICI)
 os.environ.setdefault("ACCUEIL_PORT", "8090")
-os.environ.setdefault("ACCUEIL_CLAUDE", os.path.expanduser(r"~\.local\bin\claude.exe"))
+ANDROID = "com.termux" in os.environ.get("PREFIX", "") or os.path.isdir("/data/data/com.termux")   # Termux sur un téléphone
+if os.name == "nt":
+    os.environ.setdefault("ACCUEIL_CLAUDE", os.path.expanduser(r"~\.local\bin\claude.exe"))
+else:                          # Linux / Termux : le « claude » trouvé dans le PATH
+    import shutil
+    os.environ.setdefault("ACCUEIL_CLAUDE", shutil.which("claude") or os.path.expanduser("~/.local/bin/claude"))
 os.environ.setdefault("ACCUEIL_INDEX", os.path.join(ICI, "assistant.html"))
 if os.name == "nt" and not os.environ.get("OLLAMA_MODELS"):   # dossier des modèles Ollama choisi dans Windows (ici sur D:)
     try:
@@ -27,7 +32,8 @@ if os.name == "nt" and not os.environ.get("OLLAMA_MODELS"):   # dossier des mod�
             os.environ["OLLAMA_MODELS"] = winreg.QueryValueEx(k, "OLLAMA_MODELS")[0]
     except OSError:
         pass
-os.makedirs(r"C:\tmp", exist_ok=True)          # le code d'origine écrit dans /tmp (= C:\tmp sous Windows)
+if os.name == "nt":
+    os.makedirs(r"C:\tmp", exist_ok=True)      # le code d'origine écrit dans /tmp (= C:\tmp sous Windows)
 import interrupteur  # noqa: E402   IA éteintes = aucune IA ne peut démarrer (interrupteur.py)
 if os.name == "nt":            # aucun programme lancé par l'app (Claude, ssh, py) n'ouvre de fenêtre de terminal
     import subprocess
@@ -52,6 +58,9 @@ def _urlopen_garde(url, *a, **k):            # Ollama (port 11434) injoignable p
 
 
 urllib.request.urlopen = _urlopen_garde
+if os.name != "nt":            # Linux / téléphone : les mesures de pc.py viennent de /proc (pc_unix.py)
+    import pc_unix
+    sys.modules["pc"] = pc_unix
 for m in ("motif", "boutique", "systeme", "tel", "sante"):   # modules propres au Lenovo
     sys.modules[m] = types.ModuleType(m)
 
@@ -155,6 +164,13 @@ def ouvrir_fenetre(url):
         u.ShowWindow(deja[0], 9)                         # SW_RESTORE
         u.SetForegroundWindow(deja[0])
         return None
+    if ANDROID:                # téléphone : le navigateur d'Android ouvre la page
+        import subprocess
+        try:
+            subprocess.Popen(["termux-open-url", url])
+        except OSError:
+            print("Ouvre cette adresse dans ton navigateur :", url)
+        return None
     chrome = next((c for c in CHROMES if os.path.isfile(c)), None)
     if not chrome:
         webbrowser.open(url)
@@ -178,8 +194,9 @@ if __name__ == "__main__":
     threading.Thread(target=sync_pi.boucle, daemon=True).start()
     import applis_tel        # téléphone branché : noms et icônes préparés tout de suite, pour un affichage instantané
     threading.Thread(target=applis_tel.appareils, daemon=True).start()
-    import mode_jeu          # mode jeu : son veilleur tourne à part, seulement si tu l'as activé
-    threading.Thread(target=mode_jeu.lancer_veilleur, daemon=True).start()
+    if os.name == "nt":
+        import mode_jeu      # mode jeu (Windows) : son veilleur tourne à part, seulement si tu l'as activé
+        threading.Thread(target=mode_jeu.lancer_veilleur, daemon=True).start()
     if "--sans-navigateur" in sys.argv:
         httpd.serve_forever()
     else:
