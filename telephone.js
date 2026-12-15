@@ -10,7 +10,15 @@
   document.getElementById('tel-voile').onclick = () => ouvrir(false);
   // Compte Claude et GitHub : dans la barre, à droite (la bande de titre est masquée). GitHub vient se placer juste après .jo-cpt.
   const cpt = document.querySelector('#fen-journal .titre-fen .jo-cpt');
-  if (cpt) barre.appendChild(cpt);
+  if (cpt) {
+    barre.appendChild(cpt);
+    // Le menu du compte s'ouvre en plein écran : un bouton ✕ pour le refermer (placé juste après lui, hors de son contenu redessiné)
+    const menu = document.getElementById('jo-menu-comptes');
+    if (menu) {
+      menu.insertAdjacentHTML('afterend', '<button id="tel-fermer-menu" aria-label="Fermer">✕</button>');
+      document.getElementById('tel-fermer-menu').onclick = () => { menu.hidden = true; };
+    }
+  }
   cote.addEventListener('click', e => { if (e.target.closest('[data-id],[data-sous],[data-pj]:not([data-pj="plus"])')) ouvrir(false); });
 
   // Le texte d'accueil ne parle plus de l'équipe d'IA ; on ne revient jamais sur la page « Équipe »
