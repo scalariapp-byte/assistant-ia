@@ -8,6 +8,9 @@
   document.body.insertAdjacentHTML('beforeend', '<div id="tel-voile"></div>');
   document.getElementById('tel-menu').onclick = () => ouvrir(!document.body.classList.contains('tel-menu-ouvert'));
   document.getElementById('tel-voile').onclick = () => ouvrir(false);
+  // Compte Claude et GitHub : dans la barre, à droite (la bande de titre est masquée). GitHub vient se placer juste après .jo-cpt.
+  const cpt = document.querySelector('#fen-journal .titre-fen .jo-cpt');
+  if (cpt) barre.appendChild(cpt);
   cote.addEventListener('click', e => { if (e.target.closest('[data-id],[data-sous],[data-pj]:not([data-pj="plus"])')) ouvrir(false); });
 
   // Le texte d'accueil ne parle plus de l'équipe d'IA ; on ne revient jamais sur la page « Équipe »

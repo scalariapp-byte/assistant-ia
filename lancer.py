@@ -35,6 +35,23 @@ if os.name == "nt" and not os.environ.get("OLLAMA_MODELS"):   # dossier des mod�
         pass
 if os.name == "nt":
     os.makedirs(r"C:\tmp", exist_ok=True)      # le code d'origine écrit dans /tmp (= C:\tmp sous Windows)
+elif ANDROID and not os.access("/tmp", os.W_OK):   # Termux n'a pas de /tmp : le code d'origine y écrit, on l'envoie dans $PREFIX/tmp
+    import builtins
+    _TMP = os.path.join(os.environ.get("PREFIX", "/data/data/com.termux/files/usr"), "tmp")
+    os.makedirs(_TMP, exist_ok=True)
+
+    def _vers_tmp(x):
+        return _TMP + x[4:] if isinstance(x, str) and (x == "/tmp" or x.startswith("/tmp/")) else x
+
+    def _detourner(f):
+        def g(*a, **k):
+            return f(*[_vers_tmp(x) for x in a], **k)
+        return g
+    builtins.open = _detourner(builtins.open)
+    for _m, _noms in ((os, ("remove", "unlink", "makedirs", "listdir", "replace", "rename", "stat")),
+                      (os.path, ("exists", "isfile", "isdir", "getmtime", "getsize"))):
+        for _n in _noms:
+            setattr(_m, _n, _detourner(getattr(_m, _n)))
 import interrupteur  # noqa: E402   IA éteintes = aucune IA ne peut démarrer (interrupteur.py)
 if os.name == "nt":            # aucun programme lancé par l'app (Claude, ssh, py) n'ouvre de fenêtre de terminal
     import subprocess
@@ -76,11 +93,17 @@ serveur.SCRIPTS["/progres.js"] = "text/javascript"
 GARDER = ("/api/journal", "/api/direct", "/api/projets", "/api/tokens", "/api/comptes", "/api/claude/", "/api/version", "/api/skills", "/api/connecteurs", "/api/github", "/api/applis-tel", "/api/equipe")
 
 
+MANIFESTE = json.dumps({"name": "Assistant IA", "short_name": "Assistant IA", "start_url": "/", "scope": "/", "display": "standalone",
+                        "background_color": "#000000", "theme_color": "#000000",
+                        "icons": [{"src": "/telephone-icone.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any"}]}).encode()
+
+
 def page_telephone():
     """La page, avec la taille d'écran du téléphone et ses retouches (telephone.css, telephone.js)."""
     with open(serveur.INDEX, encoding="utf-8") as f:
         html = f.read()
     html = html.replace("<head>", '<head>\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
+                        '<meta name="theme-color" content="#000000"><link rel="manifest" href="/telephone.webmanifest">'
                         '<link rel="stylesheet" href="/telephone.css">', 1)
     return html.replace("</body>", '<script src="/telephone.js"></script>\n</body>', 1).encode("utf-8")
 
@@ -92,6 +115,11 @@ def filtre(methode):
         if TELEPHONE and methode == "do_GET":
             if chemin in ("/", "/index.html"):
                 return self.repondre(200, page_telephone(), "text/html")
+            if chemin == "/telephone.webmanifest":     # « Ajouter à l'écran d'accueil » : une appli sans la barre de Chrome
+                return self.repondre(200, MANIFESTE, "application/manifest+json")
+            if chemin == "/telephone-icone.png":
+                with open(os.path.join(ICI, "assistant-1024.png"), "rb") as g:
+                    return self.repondre(200, g.read(), "image/png")
             if chemin in ("/telephone.css", "/telephone.js"):
                 with open(os.path.join(ICI, chemin[1:]), "rb") as g:
                     return self.repondre(200, g.read(), "text/css" if chemin.endswith("css") else "text/javascript")
